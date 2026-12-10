@@ -9,6 +9,16 @@
     "type": "datetime",
     "name": "Actual start"
   },
+  "ai_effort": {
+    "id": "customfield_10144",
+    "type": "option",
+    "name": "AI Effort",
+    "options": {
+      "high": "10027",
+      "low": "10025",
+      "medium": "10026"
+    }
+  },
   "approvers": {
     "id": "customfield_10003",
     "type": "array",
@@ -149,6 +159,18 @@
     "id": "customfield_10108",
     "type": "array",
     "name": "Sesiones de agentes"
+  },
+  "severity": {
+    "id": "customfield_10143",
+    "type": "option",
+    "name": "Severity 🚩",
+    "options": {
+      "critica": "10020",
+      "mayor": "10021",
+      "menor": "10023",
+      "moderada": "10022",
+      "trivial": "10024"
+    }
   },
   "sprint": {
     "id": "customfield_10020",
