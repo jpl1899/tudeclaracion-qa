@@ -16,7 +16,7 @@
   // never add `{env:}` or `{file:}` beside it: an empty value shadows .env.
   //
   // Only LOCAL (stdio) servers live here: the ones that read .env values
-  // (dbhub, openapi, slack-aurora) plus context7, which needs no key and so no
+  // (dbhub, slack-aurora) plus context7, which needs no key and so no
   // loader. Browser automation is the playwright-cli, not an MCP. Remote servers
   // whose only project-side content was an API key (web search, Postman) are
   // connected at harness level instead: ~/.config/opencode/opencode.json for
@@ -99,35 +99,6 @@
         "@bytebase/dbhub@1.2.1",
         "--config",
         "dbhub.toml"
-      ],
-      "enabled": true
-    },
-    // SCHEMA-READ-ONLY: no API_TOKEN / Authorization header is injected here.
-    // The OpenAPI MCP is used ONLY to discover endpoints + read schemas
-    // (list-api-endpoints, get-api-endpoint-schema). Authenticated requests are
-    // executed with curl (token from `bun run api:login` → .auth/tokens.env).
-    // Keeping credentials out of the MCP also removes the spawn-time restart
-    // requirement for API auth. OPENAPI_SPEC_PATH is the full spec URL or a file
-    // path relative to the repo root, never the endpoint route alone.
-    "openapi": {
-      "type": "local",
-      "command": [
-        "bunx",
-        "-p",
-        "varlock@1.20.0",
-        "varlock",
-        "run",
-        "--no-redact-stdout",
-        "--inject",
-        "vars",
-        "--filter",
-        "API_BASE_URL,OPENAPI_SPEC_PATH",
-        "--",
-        "bunx",
-        "-y",
-        "@ivotoby/openapi-mcp-server@1.16.1",
-        "--tools",
-        "dynamic"
       ],
       "enabled": true
     }

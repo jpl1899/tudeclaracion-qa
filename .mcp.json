@@ -46,26 +46,6 @@
         "--config",
         "dbhub.toml"
       ]
-    },
-    "openapi": {
-      "command": "bunx",
-      "args": [
-        "-p",
-        "varlock@1.20.0",
-        "varlock",
-        "run",
-        "--no-redact-stdout",
-        "--inject",
-        "vars",
-        "--filter",
-        "API_BASE_URL,OPENAPI_SPEC_PATH",
-        "--",
-        "bunx",
-        "-y",
-        "@ivotoby/openapi-mcp-server@1.16.1",
-        "--tools",
-        "dynamic"
-      ]
     }
   }
 }
