@@ -730,7 +730,9 @@ work_types:
       aborted: { from: any, to: aborted, description: Abandon the defect (global transition) }
 
   improvement:
-    jira_issue_type: Improvement
+    # Project-specific: this Spanish-localized instance displays the type "Mejora"
+    # (created 2026-12-10, id 10113, untranslated name "Improvement").
+    jira_issue_type: Mejora
     description: Improvement / enhancement work item
     sync: optional
     recommended: true

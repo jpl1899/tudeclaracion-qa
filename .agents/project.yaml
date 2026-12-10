@@ -64,7 +64,7 @@ testing:
     # false = dedicated sessions by default; pair testing only on explicit request,
     #         after one confirmation. Unattended runs never pair, whatever the value.
     # Read directly by skills (not a {{VAR}} token).
-    pair_mode: null
+    pair_mode: false
 
 # Host harnesses this project uses (ADR-0012), any of: claude, opencode, codex, pi.
 # Every compatibility gate (agents:compat:check, setup:doctor, the installer, `bun sync`)
@@ -109,7 +109,7 @@ qa:
       key: null # discovered/created at runtime, then cached here (e.g. PROJ-789)
     defect_epic:
       name: QA Defect Management # convention name; the `QA ` prefix marks a process epic, not product
-      key: null # discovered/created at runtime, then cached here (e.g. PROJ-123)
+      key: TD-75 # discovered/created at runtime, then cached here (e.g. PROJ-123)
   # How THIS project runs the IQL. Read by the shipped `iql-context` skill (the methodology
   # index) and, through it, by every workflow skill that asks "which stages does this project
   # run and how strict are its gates". The skill body syncs verbatim from upstream; these
